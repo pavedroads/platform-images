@@ -9,7 +9,7 @@ import { statementFor } from "../copy.ts";
 import { COPY, PLACE, type Statement } from "../ours.ts";
 import { cards } from "../page.ts";
 
-const specs = (file: string): string => readFileSync(`node_modules/@pavedroads/company-specs/${file}`, "utf8");
+const companySpecs = (file: string): string => readFileSync(`node_modules/@pavedroads/company-specs/${file}`, "utf8");
 const today = "2026-12-25";
 
 describe("the contract image-file", () => {
@@ -20,11 +20,11 @@ describe("the contract image-file", () => {
       assert.notDeepEqual(wrong(card.replace("name:", "nam:")), [], "the check does not know this place, so it looks at nothing");
     });
   }
-  const mistakes = parse(specs("contracts/image-file/v1/mistakes.yaml")) as { what: string; file: string; from: string; to: string; says?: string[] }[];
+  const mistakes = parse(companySpecs("contracts/image-file/v1/mistakes.yaml")) as { what: string; file: string; from: string; to: string; says?: string[] }[];
   test("has examples of what people get wrong", () => assert.ok(mistakes.length >= 9));
   for (const { what, file, from, to, says } of mistakes) {
     test(`${what}: we ${says ? "copy nothing" : "take it"} too`, () => {
-      const good = specs(`company/${file}`), name = file.match(/([^/]+)\.yaml$/)![1]!, changed = good.replaceAll(from, to);
+      const good = companySpecs(`company/${file}`), name = file.match(/([^/]+)\.yaml$/)![1]!, changed = good.replaceAll(from, to);
       assert.notEqual(changed, good, "the example changes nothing");
       assert.equal(readCard(good, name).name, name);
       if (says) assert.throws(() => readCard(changed, name)); else readCard(changed, name);
