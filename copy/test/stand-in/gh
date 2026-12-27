@@ -12,6 +12,6 @@ case "$1 $2" in
     [[ " $* " == *" --cert-identity $SIGNED_BY "* ]] || { echo 'Error: verifying with issuer "sigstore.dev"' >&2; exit 1; }
     [ -z "$SIGNED" ] || SAID=$(cat "$SIGNED/$(basename "${3%@*}").json" 2> /dev/null) || { echo "Error: no attestations found in the OCI registry." >&2; exit 1; }
     echo "$SAID" ;;
-  "issue list") echo "$OPEN" ;;
+  "api --paginate") echo "[$OPEN]" ;;
   *) printf '%s\n' "$@" >> "$NEW"; echo https://github.com/pavedroads/platform-images/issues/1 ;;
 esac
