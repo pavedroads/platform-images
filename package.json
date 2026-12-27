@@ -1,5 +1,5 @@
 {
-  "name": "@pavedroads/images",
+  "name": "@pavedroads/platform-images",
   "version": "0.0.0",
   "description": "The images of others that Paved Roads may use, and our signed copies of them",
   "license": "MIT",
@@ -14,7 +14,7 @@
     "page": "node copy/page.ts"
   },
   "devDependencies": {
-    "@pavedroads/specs": "github:pavedroads/company-specs#eaaea974fee87a25f9cafee6c762ce853b3c1d3d",
+    "@pavedroads/company-specs": "github:pavedroads/company-specs#df7db1a276fde7f604a3d6f959f6dcb70b3899c4",
     "@types/node": "26.6.12",
     "typescript": "7.1.2",
     "yaml": "2.9.1"

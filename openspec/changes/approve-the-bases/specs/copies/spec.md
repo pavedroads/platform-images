@@ -22,7 +22,7 @@ Before it is copied, an image SHALL pass the proof that its file names (`company
 
 ### Requirement: Tried and looked at before we sign
 
-A tiny program SHALL start on every new base, as user 65532, and Porthos SHALL look at the image (`security-scanning/look`). There SHALL be no new copy when the program does not start, when a base for the four types has a shell, or when Porthos finds a serious flaw that the copy before did not have.
+A tiny program SHALL start on every new base, as user 65532, and our scanner SHALL look at the image (`security-scanning/look`). There SHALL be no new copy when the program does not start, when a base for the four types has a shell, or when the scanner finds a serious flaw that the copy before did not have.
 
 #### Scenario: It does not start
 
@@ -63,7 +63,7 @@ When a copy is signed, the run SHALL tell Pave, and Pave starts Dependabot in ea
 
 #### Scenario: Twenty minutes past six
 
-- **GIVEN** Porthos found a flaw in both bases at 06:00, and their maker has mended it
+- **GIVEN** the scanner found a flaw in both bases at 06:00, and their maker has mended it
 - **WHEN** both new copies are signed at 06:12
 - **THEN** at 06:20 each of the five apps has a pull request that moves one line
 
