@@ -2,14 +2,14 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { describe, test } from "node:test";
-import { checkFile, wrongWith } from "@pavedroads/specs";
+import { checkFile, wrongWith } from "@pavedroads/company-specs";
 import { parse } from "yaml";
 import { readCard, readImage } from "../card.ts";
 import { statementFor } from "../copy.ts";
 import { COPY, PLACE, type Statement } from "../ours.ts";
 import { cards } from "../page.ts";
 
-const specs = (file: string): string => readFileSync(`node_modules/@pavedroads/specs/${file}`, "utf8");
+const specs = (file: string): string => readFileSync(`node_modules/@pavedroads/company-specs/${file}`, "utf8");
 const today = "2026-12-25";
 
 describe("the contract image-file", () => {

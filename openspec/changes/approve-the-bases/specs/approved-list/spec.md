@@ -8,7 +8,7 @@ Which images of others we may use, who agreed to them, and how a team gets one t
 
 ### Requirement: Platform proposes, Security agrees
 
-A new image SHALL need somebody from Platform who writes its file and somebody from Security who agrees. Before the yes both SHALL see who makes it, who mends it and until when, that its licence allows a public copy, what Porthos found in it, and which app needs it.
+A new image SHALL need somebody from Platform who writes its file and somebody from Security who agrees. Before the yes both SHALL see who makes it, who mends it and until when, that its licence allows a public copy, what our scanner found in it, and which app needs it.
 
 #### Scenario: Elin wants a small web server
 

@@ -3,7 +3,7 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { test } from "node:test";
-import { robots } from "@pavedroads/specs/words";
+import { robots } from "@pavedroads/company-specs/words";
 import { request } from "../tell.ts";
 
 test("Pave is asked in the words that it knows", () => {
