@@ -6,7 +6,10 @@ import { promisify } from "node:util";
 const { REFUSED = "[]", RUN = "" } = process.env, REPO = "pavedroads/platform-images";
 const gh = async (...args: string[]): Promise<string> => (await promisify(execFile)("gh", args, { timeout: 60_000 })).stdout;
 
-const open = (JSON.parse(await gh("issue", "list", "--repo", REPO, "--state", "open", "--author", "app/github-actions", "--limit", "200", "--json", "title")) as { title: string }[]).map(one => one.title);
+// Only what this workflow wrote itself counts. It writes as GitHub's own robot, known by the number of its account: `robots` in words.js of company-specs, and a test compares the two.
+const GITHUB_ACTIONS = 41898282;
+const pages = JSON.parse(await gh("api", "--paginate", "--slurp", `repos/${REPO}/issues?state=open&per_page=100`)) as { title: string; user: { id: number } | null; pull_request?: object }[][];
+const open = pages.flat().filter(one => one.user?.id === GITHUB_ACTIONS && !one.pull_request).map(one => one.title);
 for (const { name, why } of JSON.parse(REFUSED) as { name: string; why: string }[]) {
   const title = `${name} was not copied`;
   if (open.includes(title)) { console.log(`there is an open issue already: ${title}`); continue; }
