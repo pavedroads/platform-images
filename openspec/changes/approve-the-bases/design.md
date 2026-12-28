@@ -55,4 +55,4 @@ Every app stands on an image that somebody else made, and so do our databases an
 - One whole copy with the look of the scanner in it. Everything else was seen on 25 December 2026: check, try, copy, sign, read back without a sign-in. The thirteen packages were private at first, and an owner opened them. Since then our organisation allows public packages, and a new one is public from its first push: seen in two other repositories, not here yet.
 - Pave starting Dependabot through the API.
 - `debian-13` for two kinds of machine.
-- Which of the sixty their makers sign, and whether each licence allows a public copy.
+- Which of the images that the clusters start are signed by their makers, and whether each licence allows a public copy. We looked at both for the thirteen on our list, and not yet for the others.
